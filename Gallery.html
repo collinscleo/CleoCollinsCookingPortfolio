@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Gallery - Cooking Portfolio</title>
+
+    <link rel="stylesheet" href="home.css">
+    <script src="JS.js" defer></script>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <h1 class="logo">Cooking Portfolio</h1>
+
+        <ul class="nav-links">
+            <li><a href="Home.html" class="active">Home</a></li>
+            <li><a href="Goals.html">Goals</a></li>
+            <li><a href="Gallery.html">Food Gallery</a></li>
+            <li><a href="Career.html">Career</a></li>
+            <li><a href="Culture.html">Culture</a></li>
+            <li><a href="Recipie.html">Recipes</a></li>
+            <li><a href="Reflections.html">Reflection</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h2>Practical Evidence & Food Gallery</h2>
+        <p>Examples of my hands-on learning throughout the course.</p>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery">
+
+    <!-- Cheese Puffs -->
+    <div class="gallery-card"
+    onclick="openGallery(
+        ['images/IMG_20260603_103253_484.jpg'],
+        'Cheese Puffs',
+        'Measured ingredients, dough preparation, and baking techniques.',
+        'Make puffs more uniform for even baking.'
+    )">
+        <img src="images/IMG_20260603_103253_484.jpg">
+        <div class="gallery-overlay"><h3>Cheese Puffs</h3></div>
+    </div>
+
+    <!-- Sweet Potato Fries -->
+    <div class="gallery-card"
+    onclick="openGallery(
+        ['images/IMG_20260610_111527_373.jpg'],
+        'Tempura Sweet Potato Fries',
+        'Made tempura batter, deep frying, sauces, and mayo.',
+        'Make batter lighter and crispier.'
+    )">
+        <img src="images/IMG_20260610_111527_373.jpg">
+        <div class="gallery-overlay"><h3>Tempura Sweet Potato Fries</h3></div>
+    </div>
+
+    <!-- Corn Salad -->
+    <div class="gallery-card"
+    onclick="openGallery(
+        ['images/IMG_20260611_181416_534.jpg'],
+        'Corn Salad',
+        'When making similar dishes I would have like to improve my knife skills, ingredient prep, and dressing balance.',
+        'Cut ingredients more evenly and improve dressing thickness.'
+    )">
+        <img src="images/IMG_20260611_181416_534.jpg">
+        <div class="gallery-overlay"><h3>Corn Salad</h3></div>
+    </div>
+
+    <!-- Carter -->
+    <div class="gallery-card"
+    onclick="openGallery(
+        ['images/IMG_20260611_181424_600.jpg'],
+        'Carter',
+        'Tolerating Carter',
+        'Nothing'
+    )">
+        <img src="images/IMG_20260611_181424_600.jpg">
+        <div class="gallery-overlay"><h3>Carter</h3></div>
+    </div>
+
+    <!-- Pulled Pork (SLIDESHOW) -->
+    <div class="gallery-card"
+    onclick="openGallery(
+        [
+        'images/IMG_20260611_181427_895.jpg',
+        'images/IMG_20260611_181429_791.jpg',
+        'images/IMG_20260611_181431_857.jpg'
+        ],
+        'Pulled Pork',
+        'While I did not make this, when making similar dishes I practiced my knife skills, sauce making(?), and general cooking.',
+        'Again, I did not make this but when making similar dishes I would have liked to improve my cooking speed and general flavour profiles.'
+    )">
+        <img src="images/IMG_20260611_181427_895.jpg">
+        <div class="gallery-overlay"><h3>Pulled Pork</h3></div>
+    </div>
+
+    <!-- BBQ Sauce -->
+    <div class="gallery-card"
+    onclick="openGallery(
+        ['images/IMG_20260611_181438_047.jpg'],
+        'BBQ Sauce',
+        'When making BBQ sauce before I balanced sweet, smoky, and savoury flavours in sauce making.',
+        'I would have like to adjust spice levels for better flavour balance.'
+    )">
+        <img src="images/IMG_20260611_181438_047.jpg">
+        <div class="gallery-overlay"><h3>BBQ Sauce</h3></div>
+    </div>
+
+    <!-- Tacos (SLIDESHOW) -->
+    <div class="gallery-card"
+    onclick="openGallery(
+        [
+        'images/IMG_20260611_181448_099.jpg',
+        'images/IMG_20260611_181449_716.jpg'
+        ],
+        'Taco Plates',
+        'Plating, portion control, and meal assembly.',
+        'Improve presentation and topping arrangement.'
+    )">
+        <img src="images/IMG_20260611_181448_099.jpg">
+        <div class="gallery-overlay"><h3>Taco Plates</h3></div>
+    </div>
+
+    <!-- Banana Pudding (SLIDESHOW) -->
+    <div class="gallery-card"
+    onclick="openGallery(
+        [
+        'images/IMG_20260611_181457_937.jpg',
+        'images/IMG_20260611_181507_923.jpg'
+        ],
+        'Banana Pudding',
+        'Dessert layering and presentation skills.',
+        'Create cleaner and more even layers.'
+    )">
+        <img src="images/IMG_20260611_181457_937.jpg">
+        <div class="gallery-overlay"><h3>Banana Pudding</h3></div>
+    </div>
+
+</section>
+
+<!-- MODAL -->
+<div id="photoModal" class="modal" onclick="closeModal()">
+
+    <span class="close" onclick="closeModal()">&times;</span>
+
+    <div class="modal-content" onclick="event.stopPropagation()">
+
+        <div class="slideshow-container">
+
+            <button class="slide-btn left" onclick="previousImage(event)">
+                &#10094;
+            </button>
+
+            <img id="modalImage">
+
+            <button class="slide-btn right" onclick="nextImage(event)">
+                &#10095;
+            </button>
+
+        </div>
+
+        <div class="modal-text">
+            <h2 id="modalTitle"></h2>
+
+            <h3>Skill Practiced</h3>
+            <p id="modalSkill"></p>
+
+            <h3>Improvement</h3>
+            <p id="modalImprove"></p>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 Cleo Collins. All rights reserved.</p>
+</footer>
+
+<!-- JS -->
+<script>
+let currentImages = [];
+let currentIndex = 0;
+
+function openGallery(images, title, skill, improve) {
+    currentImages = images;
+    currentIndex = 0;
+
+    document.getElementById("photoModal").style.display = "flex";
+
+    document.getElementById("modalImage").src = currentImages[0];
+    document.getElementById("modalTitle").textContent = title;
+    document.getElementById("modalSkill").textContent = skill;
+    document.getElementById("modalImprove").textContent = improve;
+}
+
+function nextImage(event) {
+    event.stopPropagation();
+
+    currentIndex = (currentIndex + 1) % currentImages.length;
+    document.getElementById("modalImage").src = currentImages[currentIndex];
+}
+
+function previousImage(event) {
+    event.stopPropagation();
+
+    currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
+    document.getElementById("modalImage").src = currentImages[currentIndex];
+}
+
+function closeModal() {
+    document.getElementById("photoModal").style.display = "none";
+}
+</script>
+
+</body>
+</html>
